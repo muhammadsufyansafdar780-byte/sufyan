@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+  <meta name="theme-color" content="#FF4500"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="TrendVault"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="format-detection" content="telephone=no"/>
+  <meta name="description" content="Pakistan's Online Fashion Store — Men, Women & Kids Clothing"/>
+  <title>TrendVault | Online Shopping Pakistan</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg"/>
+  <link rel="apple-touch-icon" href="logo.svg"/>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <span><i class="fas fa-truck"></i> Free delivery on orders above Rs. 2000</span>
+      <span><i class="fas fa-phone"></i> 03091452442</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <img src="logo.svg" alt="TrendVault" style="width:36px;height:36px;vertical-align:middle;margin-right:6px;border-radius:50%"/>Trend<span>Vault</span>
+      </div>
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Search for products, brands and more..." oninput="searchProducts()"/>
+        <button onclick="searchProducts()"><i class="fas fa-search"></i></button>
+      </div>
+      <div class="header-actions">
+        <button class="notif-btn" onclick="toggleNotifPanel()" style="position:relative;background:none;border:none;cursor:pointer;font-size:1.2rem;color:#555;padding:0.3rem">
+          <i class="fas fa-bell"></i>
+          <span id="notif-badge" style="display:none;position:absolute;top:-4px;right:-4px;background:#FF4500;color:#fff;border-radius:50%;width:18px;height:18px;font-size:0.6rem;font-weight:800;align-items:center;justify-content:center">0</span>
+        </button>
+        <button class="cart-btn" onclick="toggleCart()">
+          <i class="fas fa-shopping-cart"></i>
+          <span>Cart</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+        <button class="wishlist-btn" onclick="toggleWishlist()"><i class="fas fa-heart"></i></button>
+      </div>
+    </div>
+    <!-- Nav Categories -->
+    <nav class="cat-nav">
+      <div class="cat-nav-inner">
+        <a href="#" onclick="filterProducts('all')">All</a>
+        <a href="#" onclick="filterProducts('men')"><i class="fas fa-male"></i> Men</a>
+        <a href="#" onclick="filterProducts('women')"><i class="fas fa-female"></i> Women</a>
+        <a href="#" onclick="filterProducts('kids')"><i class="fas fa-child"></i> Kids</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero-banner">
+    <div class="banner-slide active">
+      <div class="banner-content">
+        <p class="banner-tag" id="hero-tag">TrendVault</p>
+        <h1 id="hero-title">Pakistan's <span>Fashion Store</span></h1>
+        <p id="hero-subtitle">Shop the latest trends in men, women & kids fashion</p>
+        <button class="btn-shop" onclick="document.getElementById('products-section').scrollIntoView({behavior:'smooth'})">Shop Now <i class="fas fa-arrow-right"></i></button>
+      </div>
+      <div class="banner-img"><i class="fas fa-tshirt"></i></div>
+    </div>
+  </section>
+
+  <!-- Promo Ads Banner -->
+  <section class="ads-banner" id="ads-banner">
+    <div class="ads-track" id="ads-track"></div>
+    <div class="ads-dots" id="ads-dots"></div>
+  </section>
+
+  <!-- Flash Sale -->
+  <section class="flash-sale">
+    <div class="flash-header">
+      <h2><i class="fas fa-bolt"></i> Flash Sale</h2>
+      <div class="countdown" id="countdown">00:00:00</div>
+      <a href="#" class="see-all">See All <i class="fas fa-chevron-right"></i></a>
+    </div>
+    <div class="flash-grid" id="flash-grid"></div>
+  </section>
+
+  <!-- Main Content -->
+  <div class="main-content" id="products-section">
+    <!-- Products -->
+    <div class="products-area" style="width:100%">
+      <div class="products-toolbar">
+        <span id="product-count">Showing all products</span>
+        <select onchange="sortProducts(this.value)">
+          <option value="default">Sort By</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+          <option value="newest">Newest</option>
+        </select>
+      </div>
+      <div class="products-grid" id="products-grid"></div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <section class="features">
+    <div class="feature"><i class="fas fa-truck"></i><div><h4>Free Delivery</h4><p>On orders above Rs. 2000</p></div></div>
+    <div class="feature"><i class="fas fa-undo"></i><div><h4>Easy Returns</h4><p>7 days return policy</p></div></div>
+    <div class="feature"><i class="fas fa-shield-alt"></i><div><h4>Secure Payment</h4><p>100% secure checkout</p></div></div>
+    <div class="feature"><i class="fas fa-headset"></i><div><h4>24/7 Support</h4><p>Dedicated support team</p></div></div>
+  </section>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <button class="bnav-item active" id="bnav-home" onclick="bottomNav('home')">
+      <i class="fas fa-home"></i>
+      <span>Home</span>
+    </button>
+    <button class="bnav-item" id="bnav-categories" onclick="bottomNav('categories')">
+      <i class="fas fa-th-large"></i>
+      <span>Categories</span>
+    </button>
+    <button class="bnav-item" id="bnav-cart" onclick="bottomNav('cart')">
+      <i class="fas fa-shopping-cart"></i>
+      <span>Cart</span>
+      <span class="bnav-badge" id="bnav-cart-count">0</span>
+    </button>
+    <button class="bnav-item" id="bnav-account" onclick="bottomNav('account')">
+      <i class="fas fa-user"></i>
+      <span>Account</span>
+    </button>
+  </nav>
+
+  <!-- Categories Full Page -->
+  <div class="fullpage-overlay" id="cat-overlay" onclick="closeDrawer()"></div>
+  <div class="fullpage" id="cat-drawer">
+    <div class="fullpage-header">
+      <button class="fullpage-back" onclick="closeDrawer()"><i class="fas fa-arrow-left"></i></button>
+      <span>Categories</span>
+      <div style="width:38px"></div>
+    </div>
+    <div class="fullpage-body">
+      <div class="fp-menu-item" onclick="selectCat('all')"><i class="fas fa-th"></i> All Products</div>
+      <div class="fp-menu-item" onclick="selectCat('men')"><i class="fas fa-male"></i> Men's Fashion</div>
+      <div class="fp-menu-item" onclick="selectCat('women')"><i class="fas fa-female"></i> Women's Fashion</div>
+      <div class="fp-menu-item" onclick="selectCat('kids')"><i class="fas fa-child"></i> Kids</div>
+    </div>
+  </div>
+
+  <!-- Account Full Page -->
+  <div class="fullpage-overlay" id="acc-overlay" onclick="closeAccDrawer()"></div>
+  <div class="fullpage" id="acc-drawer">
+    <div class="fullpage-header">
+      <button class="fullpage-back" onclick="closeAccDrawer()"><i class="fas fa-arrow-left"></i></button>
+      <span>My Account</span>
+      <div style="width:38px"></div>
+    </div>
+    <div class="fullpage-body">
+      <div class="acc-info">
+        <div class="acc-avatar"><i class="fas fa-user"></i></div>
+        <h4>Guest User</h4>
+        <p>Sign in to view your orders</p>
+      </div>
+      <div class="fp-menu-item" onclick="window.location.href='orders.html'"><i class="fas fa-shopping-bag"></i> My Orders</div>
+      <div class="fp-menu-item" onclick="openWishlist()"><i class="fas fa-heart"></i> Wishlist</div>
+      <div class="fp-menu-item" onclick="window.location.href='track.html'"><i class="fas fa-map-marker-alt"></i> Track Order</div>
+      <div class="fp-menu-item" onclick="window.location.href='return.html'"><i class="fas fa-undo-alt"></i> Return / Refund</div>
+      <div class="fp-menu-item" onclick="window.open('https://wa.me/923091452442?text=Hi%20TrendVault%2C%20I%20need%20help%20with%20my%20order','_blank')"><i class="fas fa-headset"></i> Help & Support</div>
+    </div>
+  </div>
+
+  <!-- Cart Full Page -->
+  <div class="fullpage-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+  <div class="fullpage" id="cart-sidebar">
+    <div class="fullpage-header">
+      <button class="fullpage-back" onclick="toggleCart()"><i class="fas fa-arrow-left"></i></button>
+      <span>My Cart</span>
+      <div style="width:38px"></div>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">Total: <span id="cart-total">Rs. 0</span></div>
+      <button class="btn-checkout" onclick="goToCheckout()">Proceed to Checkout <i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- Wishlist Full Page -->
+  <div class="fullpage-overlay" id="wish-overlay" onclick="closeWishlist()"></div>
+  <div class="fullpage" id="wish-drawer">
+    <div class="fullpage-header">
+      <button class="fullpage-back" onclick="closeWishlist()"><i class="fas fa-arrow-left"></i></button>
+      <span>Wishlist</span>
+      <div style="width:38px"></div>
+    </div>
+    <div class="fullpage-body" id="wish-body"></div>
+  </div>
+
+  <!-- Product Detail Full Screen Page — moved to product.html -->
+
+  <!-- Recently Viewed -->
+  <section class="flash-sale" id="recently-viewed-section" style="display:none">
+    <div class="flash-header">
+      <h2><i class="fas fa-history"></i> Recently Viewed</h2>
+    </div>
+    <div class="flash-grid" id="recently-viewed-grid"></div>
+  </section>
+
+  <!-- Notification Panel -->
+  <div class="fullpage-overlay" id="notif-overlay" onclick="toggleNotifPanel()"></div>
+  <div class="fullpage" id="notif-panel" style="max-width:380px">
+    <div class="fullpage-header">
+      <button class="fullpage-back" onclick="toggleNotifPanel()"><i class="fas fa-arrow-left"></i></button>
+      <span>Notifications</span>
+      <div style="width:38px"></div>
+    </div>
+    <div id="notif-body"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

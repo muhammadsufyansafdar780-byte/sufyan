@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover"/>
+  <meta name="theme-color" content="#FF4500"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <title>Product | TrendVault</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg"/>
+  <link rel="apple-touch-icon" href="logo.svg"/>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    .product-page-wrap { max-width: 500px; margin: 0 auto; background: #fff; min-height: 100vh; padding-bottom: 90px; -webkit-font-smoothing: antialiased; }
+
+    .pd-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 1.2rem; background: #fff;
+      border-bottom: 1px solid #f0f0f0; position: sticky; top: 0; z-index: 100;
+    }
+    .pd-back {
+      background: #f5f5f5; border: none; width: 44px; height: 44px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 1rem; color: #333; transition: all 0.2s; text-decoration: none;
+      -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+    }
+    .pd-back:hover { background: #ffe0d6; color: #FF4500; }
+    .pd-header-title { font-size: 0.95rem; font-weight: 700; color: #222; flex: 1; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 0.5rem; }
+    .pd-wish { background: none; border: none; font-size: 1.3rem; color: #FF4500; cursor: pointer; padding: 0.3rem; min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; touch-action: manipulation; }
+
+    .pd-img {
+      width: 100%; height: 340px;
+      background: linear-gradient(135deg, #fff8f5, #fff0eb);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 9rem; color: #FFB89A; overflow: hidden;
+    }
+    .pd-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .pd-body { padding: 1.3rem; }
+
+    .pd-badges { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; flex-wrap: wrap; }
+    .pd-badge { background: linear-gradient(135deg,#FF4500,#ff6a00); color:#fff; padding:0.2rem 0.8rem; border-radius:4px; font-size:0.72rem; font-weight:700; }
+    .pd-disc  { background: linear-gradient(135deg,#e74c3c,#c0392b); color:#fff; padding:0.2rem 0.8rem; border-radius:4px; font-size:0.72rem; font-weight:700; }
+
+    .pd-name { font-size: 1.2rem; font-weight: 800; color: #222; line-height: 1.3; margin-bottom: 0.4rem; }
+    .pd-stars { color: #f39c12; font-size: 0.8rem; margin-bottom: 0.8rem; }
+    .pd-stars span { color: #999; font-size: 0.75rem; }
+
+    .pd-price-row { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .pd-price { font-size: 1.6rem; font-weight: 900; color: #FF4500; }
+    .pd-old   { font-size: 1rem; color: #bbb; text-decoration: line-through; }
+
+    .pd-divider { border: none; border-top: 1px solid #f0f0f0; margin: 1rem 0; }
+
+    .pd-section-title { font-size: 0.9rem; font-weight: 700; color: #333; margin-bottom: 0.7rem; }
+
+    .pd-sizes { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+    .pd-size-btn { border: 1.5px solid #eee; background: #fff; padding: 0.45rem 1.1rem; border-radius: 6px; cursor: pointer; font-family: 'Poppins', sans-serif; font-size: 0.85rem; font-weight: 500; transition: all 0.2s; color: #555; min-height: 44px; touch-action: manipulation; -webkit-appearance: none; }
+    .pd-size-btn:hover, .pd-size-btn.active { border-color: #FF4500; color: #FF4500; background: #fff5f2; font-weight: 700; }
+
+    .pd-qty-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem; }
+    .pd-qty { display: flex; align-items: center; border: 1.5px solid #eee; border-radius: 8px; overflow: hidden; }
+    .pd-qty button { background: #f8f8f8; border: none; padding: 0.55rem 1.1rem; cursor: pointer; font-size: 1.1rem; font-weight: 700; transition: all 0.2s; color: #555; min-width: 44px; min-height: 44px; touch-action: manipulation; }
+    .pd-qty button:hover { background: #FF4500; color: #fff; }
+    .pd-qty span { padding: 0.55rem 1.3rem; font-weight: 700; font-size: 1rem; min-width: 50px; text-align: center; border-left: 1.5px solid #eee; border-right: 1.5px solid #eee; }
+
+    .pd-desc { color: #777; font-size: 0.88rem; line-height: 1.75; margin-bottom: 1rem; }
+
+    .pd-meta { display: flex; flex-direction: column; gap: 0.5rem; background: #fafafa; border-radius: 10px; padding: 1rem; margin-bottom: 1rem; }
+    .pd-meta span { font-size: 0.82rem; color: #888; display: flex; align-items: center; gap: 0.6rem; }
+    .pd-meta i { color: #FF4500; width: 16px; }
+
+    .pd-footer {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 500px;
+      display: flex; gap: 0.8rem; padding: 1rem 1.3rem;
+      border-top: 1px solid #f0f0f0; background: #fff;
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+      z-index: 100;
+    }
+    .pd-add-cart {
+      flex: 1; background: linear-gradient(135deg,#FF4500,#ff6a00); color: #fff;
+      border: none; padding: 0.9rem; border-radius: 8px;
+      font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      transition: all 0.3s; box-shadow: 0 4px 15px rgba(255,69,0,0.35);
+      min-height: 52px; touch-action: manipulation; -webkit-appearance: none;
+    }
+    .pd-add-cart:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255,69,0,0.45); }
+    .pd-buy-now {
+      flex: 1; background: #fff; color: #FF4500; border: 2px solid #FF4500;
+      padding: 0.9rem; border-radius: 8px;
+      font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      transition: all 0.3s; min-height: 52px; touch-action: manipulation; -webkit-appearance: none;
+    }
+    .pd-buy-now:hover { background: #FF4500; color: #fff; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #222; color: #fff; padding: 0.7rem 1.5rem; border-radius: 50px;
+      font-size: 0.85rem; font-weight: 500; opacity: 0; transition: all 0.3s; z-index: 9999;
+      white-space: nowrap; max-width: 90vw; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Review inputs */
+    #review-name, #review-comment {
+      font-size: 16px !important;
+      -webkit-appearance: none;
+    }
+
+    @media (max-width: 400px) {
+      .pd-img { height: 260px; }
+      .pd-name { font-size: 1.05rem; }
+      .pd-price { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body style="background:#f0f0f0">
+
+<div class="product-page-wrap">
+
+  <!-- Header -->
+  <div class="pd-header">
+    <a class="pd-back" onclick="history.back()"><i class="fas fa-arrow-left"></i></a>
+    <span class="pd-header-title" id="pd-title">
+      <img src="logo.svg" alt="TV" style="width:22px;height:22px;vertical-align:middle;margin-right:4px;border-radius:50%"/>Product Detail
+    </span>
+    <button class="pd-wish" id="pd-wish-btn" onclick="toggleWish()"><i class="far fa-heart"></i></button>
+  </div>
+
+  <!-- Image -->
+  <div class="pd-img" id="pd-img"></div>
+
+  <!-- Body -->
+  <div class="pd-body">
+    <div class="pd-badges">
+      <span class="pd-badge" id="pd-badge"></span>
+      <span class="pd-disc"  id="pd-disc"></span>
+    </div>
+    <h1 class="pd-name" id="pd-name"></h1>
+    <div class="pd-stars" id="pd-stars"></div>
+    <div class="pd-price-row">
+      <span class="pd-price" id="pd-price"></span>
+      <span class="pd-old"   id="pd-old"></span>
+    </div>
+
+    <hr class="pd-divider"/>
+
+    <p class="pd-section-title">Select Size</p>
+    <div class="pd-sizes" id="pd-sizes"></div>
+
+    <p class="pd-section-title">Quantity</p>
+    <div class="pd-qty-row">
+      <div class="pd-qty">
+        <button onclick="changeQty(-1)">-</button>
+        <span id="pd-qty">1</span>
+        <button onclick="changeQty(1)">+</button>
+      </div>
+    </div>
+
+    <hr class="pd-divider"/>
+
+    <p class="pd-section-title">Description</p>
+    <p class="pd-desc" id="pd-desc"></p>
+
+    <div class="pd-meta">
+      <span id="pd-sold-by" style="display:none"><i class="fas fa-store"></i> <span id="pd-seller-name"></span></span>
+      <span><i class="fas fa-truck"></i> Free delivery on orders above Rs. 2000</span>
+      <span><i class="fas fa-undo"></i> 7 days easy return policy</span>
+      <span><i class="fas fa-shield-alt"></i> 100% secure payment</span>
+      <span><i class="fas fa-check-circle"></i> Genuine product guaranteed</span>
+    </div>
+
+    <!-- Share Buttons -->
+    <div style="display:flex;gap:0.6rem;margin-bottom:1.2rem">
+      <button onclick="shareWhatsApp()" style="flex:1;background:#25D366;color:#fff;border:none;padding:0.65rem;border-radius:8px;font-family:'Poppins',sans-serif;font-size:0.82rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:0.4rem">
+        <i class="fab fa-whatsapp"></i> Share on WhatsApp
+      </button>
+      <button onclick="copyLink()" id="copy-link-btn" style="flex:1;background:#f5f5f5;color:#333;border:none;padding:0.65rem;border-radius:8px;font-family:'Poppins',sans-serif;font-size:0.82rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:0.4rem">
+        <i class="fas fa-link"></i> Copy Link
+      </button>
+    </div>
+
+    <hr class="pd-divider"/>
+
+    <!-- Reviews Section -->
+    <p class="pd-section-title"><i class="fas fa-star" style="color:#f39c12"></i> Customer Reviews</p>
+    <div id="reviews-list" style="margin-bottom:1rem"></div>
+
+    <!-- Submit Review Form -->
+    <div style="background:#fafafa;border-radius:10px;padding:1rem;margin-bottom:1rem">
+      <p style="font-size:0.85rem;font-weight:600;color:#333;margin-bottom:0.7rem">Write a Review</p>
+      <div style="display:flex;gap:0.3rem;margin-bottom:0.7rem" id="star-input">
+        <i class="far fa-star" style="font-size:1.4rem;color:#f39c12;cursor:pointer" onclick="setReviewStar(1)" onmouseover="hoverStar(1)" onmouseout="resetStarHover()"></i>
+        <i class="far fa-star" style="font-size:1.4rem;color:#f39c12;cursor:pointer" onclick="setReviewStar(2)" onmouseover="hoverStar(2)" onmouseout="resetStarHover()"></i>
+        <i class="far fa-star" style="font-size:1.4rem;color:#f39c12;cursor:pointer" onclick="setReviewStar(3)" onmouseover="hoverStar(3)" onmouseout="resetStarHover()"></i>
+        <i class="far fa-star" style="font-size:1.4rem;color:#f39c12;cursor:pointer" onclick="setReviewStar(4)" onmouseover="hoverStar(4)" onmouseout="resetStarHover()"></i>
+        <i class="far fa-star" style="font-size:1.4rem;color:#f39c12;cursor:pointer" onclick="setReviewStar(5)" onmouseover="hoverStar(5)" onmouseout="resetStarHover()"></i>
+      </div>
+      <input type="text" id="review-name" placeholder="Your name" style="width:100%;border:1px solid #eee;border-radius:8px;padding:0.6rem 0.9rem;font-family:'Poppins',sans-serif;font-size:0.85rem;outline:none;margin-bottom:0.5rem"/>
+      <textarea id="review-comment" rows="2" placeholder="Share your experience..." style="width:100%;border:1px solid #eee;border-radius:8px;padding:0.6rem 0.9rem;font-family:'Poppins',sans-serif;font-size:0.85rem;outline:none;resize:none"></textarea>
+      <button onclick="submitReview()" style="margin-top:0.5rem;background:#FF4500;color:#fff;border:none;padding:0.65rem 1.5rem;border-radius:8px;font-family:'Poppins',sans-serif;font-size:0.85rem;font-weight:600;cursor:pointer">Submit Review</button>
+    </div>
+
+    <hr class="pd-divider"/>
+
+    <!-- You May Also Like -->
+    <p class="pd-section-title"><i class="fas fa-heart" style="color:#FF4500"></i> You May Also Like</p>
+    <div id="also-like-grid" style="display:flex;gap:0.8rem;overflow-x:auto;padding-bottom:0.5rem;scrollbar-width:none"></div>
+
+  </div>
+
+</div>
+
+<!-- Footer Buttons -->
+<div class="pd-footer">
+  <button class="pd-add-cart" onclick="addToCart()"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+  <button class="pd-buy-now"  onclick="buyNow()"><i class="fas fa-bolt"></i> Buy Now</button>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ---- Load product from URL param ----
+  const params = new URLSearchParams(window.location.search);
+  const productId = params.get('id');
+
+  // ---- Local products (same as script.js) ----
+  const localProducts = [
+    { id:1,  name:'Classic White Tee',    category:'men',   price:1299, oldPrice:1999, icon:'fas fa-tshirt',      image:'images/white-tee.jpg',    badge:'New',     rating:4.5, reviews:128, discount:35 },
+    { id:2,  name:'Slim Fit Jeans',        category:'men',   price:2499, oldPrice:3499, icon:'fas fa-male',        image:'images/slim-jeans.jpg',   badge:'Sale',    rating:4.2, reviews:95,  discount:29 },
+    { id:3,  name:'Floral Summer Dress',   category:'women', price:2999, oldPrice:4500, icon:'fas fa-female',      image:'images/floral-dress.jpg', badge:'Trending',rating:4.7, reviews:210, discount:33 },
+    { id:4,  name:'Casual Hoodie',         category:'women', price:1899, oldPrice:2800, icon:'fas fa-tshirt',      image:'images/casual-hoodie.jpg',badge:'Hot',     rating:4.4, reviews:176, discount:32 },
+    { id:5,  name:'Kids Tracksuit',        category:'kids',  price:1499, oldPrice:2200, icon:'fas fa-child',       image:'images/kids-tracksuit.jpg',badge:'New',    rating:4.3, reviews:64,  discount:32 },
+    { id:6,  name:'Boys Polo Shirt',       category:'kids',  price:899,  oldPrice:1400, icon:'fas fa-tshirt',      image:'images/boys-polo.jpg',    badge:'Sale',    rating:4.1, reviews:43,  discount:36 },
+    { id:7,  name:'Formal Shirt',          category:'men',   price:1799, oldPrice:2500, icon:'fas fa-tshirt',      image:'images/formal-shirt.jpg', badge:'Sale',    rating:4.3, reviews:107, discount:28 },
+    { id:8,  name:'Summer Kurti',          category:'women', price:1599, oldPrice:2400, icon:'fas fa-female',      image:'images/summer-kurti.jpg', badge:'Hot',     rating:4.5, reviews:189, discount:33 },
+    { id:9,  name:'Kids Sneakers',         category:'kids',  price:1999, oldPrice:2800, icon:'fas fa-shoe-prints', image:'images/kids-sneakers.jpg',badge:'New',     rating:4.4, reviews:72,  discount:29 },
+    { id:10, name:'Denim Jacket',          category:'men',   price:3499, oldPrice:5000, icon:'fas fa-tshirt',      image:'images/denim-jacket.jpg', badge:'Premium', rating:4.8, reviews:234, discount:30 },
+    { id:11, name:'Girls Frock',           category:'kids',  price:1299, oldPrice:1900, icon:'fas fa-child',       image:'images/girls-frock.jpg',  badge:'New',     rating:4.2, reviews:56,  discount:32 },
+    { id:12, name:'Women Abaya',           category:'women', price:2499, oldPrice:3800, icon:'fas fa-female',      image:'images/women-abaya.jpg',  badge:'Trending',rating:4.6, reviews:198, discount:34 },
+  ];
+
+  const descriptions = {
+    men:   'Premium quality men\'s clothing crafted for comfort and style. Perfect for casual and formal occasions. Made with breathable fabric for all-day wear.',
+    women: 'Elegant women\'s fashion designed to keep you stylish and comfortable throughout the day. Crafted with premium materials for a perfect fit.',
+    kids:  'Soft, durable and colorful kids clothing made with child-safe materials for all-day comfort. Easy to wash and long-lasting.',
+  };
+
+  let product = null;
+  let qty = 1;
+  let selectedSize = '';
+
+  function starsHTML(rating) {
+    let html = '';
+    for (let i = 1; i <= 5; i++) {
+      if (i <= Math.floor(rating)) html += '<i class="fas fa-star"></i>';
+      else if (i - rating < 1)    html += '<i class="fas fa-star-half-alt"></i>';
+      else                         html += '<i class="far fa-star"></i>';
+    }
+    return html;
+  }
+
+  async function loadProduct() {
+    // Try backend first
+    try {
+      const res = await fetch(`http://localhost:5000/api/products/${productId}`, { signal: AbortSignal.timeout(2000) });
+      if (res.ok) {
+        const data = await res.json();
+        product = {
+          id: data._id, name: data.name, category: data.category,
+          price: data.price, oldPrice: data.oldPrice || data.price,
+          icon: 'fas fa-tshirt',
+          image: data.images?.[0] ? `http://localhost:5000${data.images[0]}` : null,
+          badge: data.badge || 'New', rating: data.rating || 4.0,
+          reviews: data.reviews || 0, discount: data.discount || 0,
+          description: data.description, sizes: data.sizes,
+          sellerName: data.seller?.name || null,
+        };
+        renderProduct();
+        return;
+      }
+    } catch(e) {}
+
+    // Fallback: local products
+    const numId = parseInt(productId);
+    product = localProducts.find(p => p.id === numId || p.id === productId);
+    if (product) renderProduct();
+    else document.body.innerHTML = '<p style="text-align:center;padding:3rem;color:#aaa">Product not found</p>';
+  }
+
+  function renderProduct() {
+    document.title = `${product.name} | TrendVault`;
+    document.getElementById('pd-title').textContent = product.name;
+
+    const imgEl = document.getElementById('pd-img');
+    imgEl.innerHTML = product.image
+      ? `<img src="${product.image}" alt="${product.name}" onerror="this.style.display='none'">`
+      : `<i class="${product.icon}"></i>`;
+
+    document.getElementById('pd-badge').textContent = product.badge;
+    document.getElementById('pd-disc').textContent  = `-${product.discount}%`;
+    document.getElementById('pd-name').textContent  = product.name;
+    document.getElementById('pd-stars').innerHTML   = starsHTML(product.rating) + ` <span>(${product.reviews} reviews)</span>`;
+    document.getElementById('pd-price').textContent = `Rs. ${product.price.toLocaleString()}`;
+    document.getElementById('pd-old').textContent   = `Rs. ${product.oldPrice.toLocaleString()}`;
+    document.getElementById('pd-desc').textContent  = product.description || descriptions[product.category] || '';
+
+    // Show seller name if available
+    if (product.sellerName) {
+      document.getElementById('pd-sold-by').style.display = 'flex';
+      document.getElementById('pd-seller-name').textContent = `Sold by: ${product.sellerName}`;
+    }
+
+    updateWishBtn();
+
+    const sizes = product.sizes?.length ? product.sizes : [];
+
+    const sizesContainer = document.getElementById('pd-sizes');
+    const sizeSectionTitle = sizesContainer.previousElementSibling;
+
+    if (sizes.length === 0) {
+      sizeSectionTitle.style.display = 'none';
+      sizesContainer.style.display = 'none';
+    } else {
+      sizeSectionTitle.style.display = '';
+      sizesContainer.style.display = '';
+      sizesContainer.innerHTML = sizes.map(s =>
+        `<button class="pd-size-btn" onclick="selectSize(this,'${s}')">${s}</button>`
+      ).join('');
+    }
+  }
+
+  function selectSize(btn, size) {
+    document.querySelectorAll('.pd-size-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedSize = size;
+  }
+
+  function changeQty(val) {
+    qty = Math.max(1, qty + val);
+    document.getElementById('pd-qty').textContent = qty;
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  // ---- Wishlist ----
+  function isWishlisted() {
+    const wl = JSON.parse(localStorage.getItem('tv_wishlist') || '[]');
+    return wl.some(w => String(w.id) === String(product.id));
+  }
+
+  function updateWishBtn() {
+    const btn = document.getElementById('pd-wish-btn');
+    if (!btn) return;
+    const wishlisted = isWishlisted();
+    btn.innerHTML = `<i class="${wishlisted ? 'fas' : 'far'} fa-heart"></i>`;
+    btn.style.color = wishlisted ? '#FF4500' : '#ccc';
+  }
+
+  function toggleWish() {
+    const wl = JSON.parse(localStorage.getItem('tv_wishlist') || '[]');
+    const idx = wl.findIndex(w => String(w.id) === String(product.id));
+    if (idx > -1) {
+      wl.splice(idx, 1);
+      showToast('Removed from Wishlist');
+    } else {
+      wl.push({ ...product });
+      showToast('Added to Wishlist ❤️');
+    }
+    localStorage.setItem('tv_wishlist', JSON.stringify(wl));
+    updateWishBtn();
+  }
+
+  function addToCart() {
+    const hasSizes = product.sizes?.length > 0;
+    if (hasSizes && !selectedSize) { showToast('Please select a size first'); return; }
+    const cart = JSON.parse(localStorage.getItem('tv_cart') || '[]');
+    const key = `${product.id}-${selectedSize || 'one-size'}`;
+    const existing = cart.find(c => c.cartKey === key);
+    if (existing) existing.qty += qty;
+    else cart.push({ ...product, qty, size: selectedSize || '', cartKey: key });
+    localStorage.setItem('tv_cart', JSON.stringify(cart));
+    showToast(`${product.name} added to cart!`);
+  }
+
+  function buyNow() {
+    const hasSizes = product.sizes?.length > 0;
+    if (hasSizes && !selectedSize) { showToast('Please select a size first'); return; }
+    addToCart();
+    setTimeout(() => window.location.href = 'checkout.html', 500);
+  }
+
+  loadProduct();
+
+  // ---- Share ----
+  function shareWhatsApp() {
+    const url = encodeURIComponent(window.location.href);
+    const text = encodeURIComponent(`Check out ${product?.name || 'this product'} on TrendVault!`);
+    window.open(`https://wa.me/?text=${text}%20${url}`, '_blank');
+  }
+
+  function copyLink() {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      const btn = document.getElementById('copy-link-btn');
+      btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+      btn.style.background = '#27ae60';
+      btn.style.color = '#fff';
+      setTimeout(() => { btn.innerHTML = '<i class="fas fa-link"></i> Copy Link'; btn.style.background = '#f5f5f5'; btn.style.color = '#333'; }, 2500);
+    });
+  }
+
+  // ---- Reviews ----
+  let reviewStar = 0;
+
+  function setReviewStar(n) {
+    reviewStar = n;
+    renderStarInput(n);
+  }
+
+  function hoverStar(n) { renderStarInput(n); }
+  function resetStarHover() { renderStarInput(reviewStar); }
+
+  function renderStarInput(n) {
+    document.querySelectorAll('#star-input i').forEach((el, i) => {
+      el.className = i < n ? 'fas fa-star' : 'far fa-star';
+      el.style.fontSize = '1.4rem';
+      el.style.color = '#f39c12';
+      el.style.cursor = 'pointer';
+    });
+  }
+
+  function submitReview() {
+    const name    = document.getElementById('review-name').value.trim();
+    const comment = document.getElementById('review-comment').value.trim();
+    if (!name || !comment) { showToast('Please enter your name and comment'); return; }
+    if (!reviewStar)        { showToast('Please select a star rating'); return; }
+
+    const reviews = JSON.parse(localStorage.getItem(`tv_reviews_${productId}`) || '[]');
+    reviews.unshift({ name, comment, rating: reviewStar, date: new Date().toISOString() });
+    localStorage.setItem(`tv_reviews_${productId}`, JSON.stringify(reviews));
+
+    document.getElementById('review-name').value    = '';
+    document.getElementById('review-comment').value = '';
+    reviewStar = 0;
+    renderStarInput(0);
+    renderReviews();
+    showToast('Review submitted! Thank you.');
+  }
+
+  function renderReviews() {
+    const reviews = JSON.parse(localStorage.getItem(`tv_reviews_${productId}`) || '[]');
+    const el = document.getElementById('reviews-list');
+    if (!reviews.length) {
+      el.innerHTML = '<p style="font-size:0.82rem;color:#bbb;text-align:center;padding:0.5rem 0">No reviews yet. Be the first!</p>';
+      return;
+    }
+    el.innerHTML = reviews.map(r => `
+      <div style="border-bottom:1px solid #f5f5f5;padding:0.8rem 0">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.3rem">
+          <strong style="font-size:0.85rem;color:#222">${r.name}</strong>
+          <span style="font-size:0.72rem;color:#bbb">${new Date(r.date).toLocaleDateString('en-PK',{day:'numeric',month:'short',year:'numeric'})}</span>
+        </div>
+        <div style="color:#f39c12;font-size:0.78rem;margin-bottom:0.3rem">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+        <p style="font-size:0.83rem;color:#555;line-height:1.5">${r.comment}</p>
+      </div>
+    `).join('');
+  }
+
+  // ---- You May Also Like ----
+  function renderAlsoLike() {
+    if (!product) return;
+    const similar = localProducts.filter(p => p.category === product.category && String(p.id) !== String(productId)).slice(0, 6);
+    const grid = document.getElementById('also-like-grid');
+    if (!similar.length) { grid.parentElement.previousElementSibling.style.display = 'none'; grid.style.display = 'none'; return; }
+    grid.innerHTML = similar.map(p => `
+      <div onclick="window.location.href='product.html?id=${p.id}'" style="flex-shrink:0;width:130px;background:#fff;border-radius:10px;overflow:hidden;border:1px solid #f0f0f0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.06)">
+        <div style="width:130px;height:110px;background:linear-gradient(135deg,#fff8f5,#fff0eb);display:flex;align-items:center;justify-content:center;font-size:3rem;color:#FFB89A;overflow:hidden">
+          ${p.image ? `<img src="${p.image}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'">` : `<i class="${p.icon}"></i>`}
+        </div>
+        <div style="padding:0.5rem">
+          <p style="font-size:0.75rem;font-weight:600;color:#222;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.name}</p>
+          <span style="font-size:0.8rem;font-weight:700;color:#FF4500">Rs. ${p.price.toLocaleString()}</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Patch loadProduct to also render reviews + also like
+  const _origRenderProduct = renderProduct;
+  renderProduct = function() {
+    _origRenderProduct();
+    renderReviews();
+    renderAlsoLike();
+  };
+</script>
+</body>
+</html>
