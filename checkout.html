@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
@@ -9,9 +9,9 @@
   <meta name="apple-mobile-web-app-title" content="TrendVault"/>
   <meta name="mobile-web-app-capable" content="yes"/>
   <meta name="format-detection" content="telephone=no"/>
-  <title>Checkout | Zenvyera</title>
-  <link rel="icon" type="image/jpeg" href="zenvyera-logo.jpg"/>
-  <link rel="apple-touch-icon" href="zenvyera-logo.jpg"/>
+  <title>Checkout | zenvyar</title>
+  <link rel="icon" type="image/jpeg" href="zenvyar-logo.jpg"/>
+  <link rel="apple-touch-icon" href="zenvyar-logo.jpg"/>
   <link rel="manifest" href="manifest.json"/>
   <link rel="stylesheet" href="style.css"/>
   <link rel="stylesheet" href="checkout.css"/>
@@ -25,7 +25,7 @@
   <!-- Header -->
   <header class="checkout-header">
     <a href="index.html" class="logo">
-      <img src="zenvyera-logo.jpg" alt="Zenvyera" style="height:44px;vertical-align:middle;margin-right:6px;border-radius:6px;object-fit:contain"/><span style="font-size:0.7rem;color:#aaa;vertical-align:middle">zenvyera.com</span>
+      <img src="zenvyar-logo.jpg" alt="Zenvyar" style="height:44px;vertical-align:middle;margin-right:6px;border-radius:6px;object-fit:contain"/><span style="font-size:1rem;font-weight:700;color:#fff;vertical-align:middle">Zenvyar</span>
     </a>
     <div class="checkout-steps">
       <div class="step active" id="step-ind-1"><span>1</span> Address</div>
@@ -68,16 +68,112 @@
             <label>City *</label>
             <select id="c-city" required>
               <option value="">Select City</option>
-              <option>Karachi</option>
-              <option>Lahore</option>
-              <option>Islamabad</option>
-              <option>Faisalabad</option>
-              <option>Rawalpindi</option>
-              <option>Multan</option>
-              <option>Peshawar</option>
-              <option>Quetta</option>
-              <option>Sialkot</option>
-              <option>Gujranwala</option>
+              <optgroup label="Punjab">
+                <option>Lahore</option>
+                <option>Faisalabad</option>
+                <option>Rawalpindi</option>
+                <option>Gujranwala</option>
+                <option>Multan</option>
+                <option>Sialkot</option>
+                <option>Bahawalpur</option>
+                <option>Sargodha</option>
+                <option>Sheikhupura</option>
+                <option>Jhang</option>
+                <option>Rahim Yar Khan</option>
+                <option>Gujrat</option>
+                <option>Kasur</option>
+                <option>Sahiwal</option>
+                <option>Okara</option>
+                <option>Wah Cantt</option>
+                <option>Dera Ghazi Khan</option>
+                <option>Muzaffargarh</option>
+                <option>Mianwali</option>
+                <option>Chiniot</option>
+                <option>Hafizabad</option>
+                <option>Jhelum</option>
+                <option>Khanewal</option>
+                <option>Pakpattan</option>
+                <option>Narowal</option>
+                <option>Mandi Bahauddin</option>
+                <option>Attock</option>
+                <option>Chakwal</option>
+                <option>Toba Tek Singh</option>
+                <option>Vehari</option>
+                <option>Lodhran</option>
+                <option>Bhakkar</option>
+                <option>Layyah</option>
+                <option>Khushab</option>
+                <option>Nankana Sahib</option>
+              </optgroup>
+              <optgroup label="Sindh">
+                <option>Karachi</option>
+                <option>Hyderabad</option>
+                <option>Sukkur</option>
+                <option>Larkana</option>
+                <option>Nawabshah</option>
+                <option>Mirpur Khas</option>
+                <option>Jacobabad</option>
+                <option>Shikarpur</option>
+                <option>Khairpur</option>
+                <option>Dadu</option>
+                <option>Thatta</option>
+                <option>Badin</option>
+                <option>Sanghar</option>
+                <option>Tando Adam</option>
+                <option>Tando Allahyar</option>
+                <option>Umerkot</option>
+                <option>Matiari</option>
+                <option>Ghotki</option>
+                <option>Kashmore</option>
+              </optgroup>
+              <optgroup label="KPK">
+                <option>Peshawar</option>
+                <option>Mardan</option>
+                <option>Mingora (Swat)</option>
+                <option>Kohat</option>
+                <option>Abbottabad</option>
+                <option>Mansehra</option>
+                <option>Dera Ismail Khan</option>
+                <option>Nowshera</option>
+                <option>Charsadda</option>
+                <option>Swabi</option>
+                <option>Haripur</option>
+                <option>Bannu</option>
+                <option>Karak</option>
+                <option>Hangu</option>
+                <option>Lakki Marwat</option>
+                <option>Tank</option>
+                <option>Chitral</option>
+                <option>Dir (Lower)</option>
+                <option>Dir (Upper)</option>
+                <option>Buner</option>
+              </optgroup>
+              <optgroup label="Balochistan">
+                <option>Quetta</option>
+                <option>Turbat</option>
+                <option>Khuzdar</option>
+                <option>Hub</option>
+                <option>Chaman</option>
+                <option>Gwadar</option>
+                <option>Zhob</option>
+                <option>Loralai</option>
+                <option>Dera Murad Jamali</option>
+                <option>Sibi</option>
+                <option>Kharan</option>
+                <option>Nushki</option>
+                <option>Panjgur</option>
+                <option>Mastung</option>
+                <option>Kalat</option>
+              </optgroup>
+              <optgroup label="Islamabad / AJK / GB">
+                <option>Islamabad</option>
+                <option>Muzaffarabad</option>
+                <option>Mirpur (AJK)</option>
+                <option>Rawalakot</option>
+                <option>Gilgit</option>
+                <option>Skardu</option>
+                <option>Hunza</option>
+              </optgroup>
             </select>
           </div>
           <div class="form-group">

@@ -1,4 +1,4 @@
-const API = 'http://localhost:5000/api';
+﻿const API = 'http://localhost:5000/api';
 const token = localStorage.getItem('tv_token');
 
 // ---- Auth check — verify with backend ----

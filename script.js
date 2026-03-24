@@ -1,4 +1,4 @@
-// ---- Products Data ----
+﻿// ---- Products Data ----
 const products = [
   { id:1,  name:'Classic White Tee',      category:'men',   price:1299, oldPrice:1999, icon:'fas fa-tshirt',      image:'images/white-tee.jpg',      badge:'New',     rating:4.5, reviews:128, discount:35 },
   { id:2,  name:'Slim Fit Jeans',          category:'men',   price:2499, oldPrice:3499, icon:'fas fa-male',        image:'images/slim-jeans.jpg',      badge:'Sale',    rating:4.2, reviews:95,  discount:29 },

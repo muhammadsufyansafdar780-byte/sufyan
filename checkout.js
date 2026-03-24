@@ -1,4 +1,4 @@
-// ---- Load cart from localStorage ----
+﻿// ---- Load cart from localStorage ----
 let cart = JSON.parse(localStorage.getItem('tv_cart') || '[]');
 let selectedPayment = 'cod';
 let currentStep = 1;
