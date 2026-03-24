@@ -7,9 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black"/>
   <meta name="mobile-web-app-capable" content="yes"/>
-  <title>Track Order | TrendVault</title>
-  <link rel="icon" type="image/svg+xml" href="logo.svg"/>
-  <link rel="apple-touch-icon" href="logo.svg"/>
+  <title>Track Order | Zenvyera</title>
+  <link rel="icon" type="image/jpeg" href="zenvyera-logo.jpg"/>
+  <link rel="apple-touch-icon" href="zenvyera-logo.jpg"/>
   <link rel="manifest" href="manifest.json"/>
   <link rel="stylesheet" href="style.css"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -155,7 +155,7 @@
 <body>
 
   <header class="track-header">
-    <a href="index.html" class="logo">Trend<span>Vault</span></a>
+    <a href="index.html" class="logo"><img src="zenvyera-logo.jpg" alt="Zenvyera" style="height:44px;vertical-align:middle;border-radius:6px;object-fit:contain"/><span style="font-size:0.7rem;color:#aaa;vertical-align:middle;margin-left:5px">zenvyera.com</span></a>
     <a href="index.html" class="back"><i class="fas fa-arrow-left"></i> Back to Shop</a>
   </header>
 
@@ -213,6 +213,27 @@
             <span id="res-total">—</span>
           </div>
         </div>
+      </div>
+
+      <!-- Courier Info -->
+      <div id="courier-card" style="display:none;margin:0 1.6rem 1rem;background:#f0fff4;border:1.5px solid #27ae60;border-radius:10px;padding:1rem 1.2rem">
+        <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.4rem">
+          <i class="fas fa-truck" style="color:#27ae60;font-size:1.1rem"></i>
+          <strong style="font-size:0.95rem;color:#1a7a40">Courier Assigned</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.4rem">
+          <div>
+            <span style="font-size:0.78rem;color:#888">Courier</span><br>
+            <strong id="res-courier-name" style="font-size:0.95rem">—</strong>
+          </div>
+          <div>
+            <span style="font-size:0.78rem;color:#888">Tracking ID</span><br>
+            <strong id="res-courier-id" style="font-size:0.95rem;color:#27ae60;letter-spacing:1px">—</strong>
+          </div>
+        </div>
+        <a id="res-courier-link" href="#" target="_blank" style="display:inline-flex;align-items:center;gap:6px;margin-top:0.8rem;background:#27ae60;color:#fff;padding:0.5rem 1rem;border-radius:8px;font-size:0.85rem;font-weight:600;text-decoration:none">
+          <i class="fas fa-external-link-alt"></i> Track on Courier Website
+        </a>
       </div>
 
       <!-- Tracking Timeline -->
@@ -307,6 +328,29 @@
       document.getElementById('res-payment').textContent = (order.payment?.method || '—').toUpperCase();
       document.getElementById('res-total').textContent   = `Rs. ${(order.total || 0).toLocaleString()}`;
       document.getElementById('res-total-bottom').textContent = `Rs. ${(order.total || 0).toLocaleString()}`;
+
+      // Courier info
+      const courierCard = document.getElementById('courier-card');
+      if (order.courier?.trackingId) {
+        courierCard.style.display = 'block';
+        document.getElementById('res-courier-name').textContent = order.courier.name || '—';
+        document.getElementById('res-courier-id').textContent   = order.courier.trackingId;
+        // Build tracking URL per courier
+        const trackingUrls = {
+          'Leopards Courier': `https://leopardscourier.com/leopards-track-your-parcel/?track_numbers=${order.courier.trackingId}`,
+          'TCS Courier':      `https://www.tcs.com.pk/tracking.php?consignment_no=${order.courier.trackingId}`,
+          'Trax':             `https://app.traxlogistics.com/web/track-shipment?tracking_number=${order.courier.trackingId}`,
+          'BlueEx':           `https://blueex.com/track/?tracking_number=${order.courier.trackingId}`,
+          'M&P Courier':      `https://www.mulphyco.com/track-shipment?cn=${order.courier.trackingId}`,
+          'Pakistan Post':    `https://track.pakpost.gov.pk/tracking/track.html`,
+          'Swyft Logistics':  `https://app.swyftlogistics.com/tracking?tracking_number=${order.courier.trackingId}`,
+        };
+        const url = trackingUrls[order.courier.name] || '#';
+        document.getElementById('res-courier-link').href = url;
+        if (url === '#') document.getElementById('res-courier-link').style.display = 'none';
+      } else {
+        courierCard.style.display = 'none';
+      }
 
       // Timeline
       const allStatuses = ['placed','confirmed','processing','shipped','delivered'];

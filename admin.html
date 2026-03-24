@@ -7,9 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
   <meta name="mobile-web-app-capable" content="yes"/>
-  <title>Admin Panel | TrendVault</title>
-  <link rel="icon" type="image/svg+xml" href="logo.svg"/>
-  <link rel="apple-touch-icon" href="logo.svg"/>
+  <title>Admin Panel | Zenvyera</title>
+  <link rel="icon" type="image/jpeg" href="zenvyera-logo.jpg"/>
+  <link rel="apple-touch-icon" href="zenvyera-logo.jpg"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
@@ -127,7 +127,7 @@
   <!-- Sidebar -->
   <aside class="admin-sidebar">
     <div class="admin-logo">
-      <img src="logo.svg" alt="TV" style="width:28px;height:28px;vertical-align:middle;margin-right:6px;border-radius:50%"/>Trend<span>Vault</span> Admin
+      <img src="zenvyera-logo.jpg" alt="Zenvyera" style="height:36px;vertical-align:middle;margin-right:8px;border-radius:6px;object-fit:contain"/> Zenvyera Admin<br><small style="font-size:0.65rem;color:rgba(255,255,255,0.4);font-weight:400">zenvyera.com</small>
     </div>
     <nav class="admin-nav">
       <div class="nav-item active" onclick="showPanel('dashboard')"><i class="fas fa-chart-bar"></i> Dashboard</div>
@@ -554,6 +554,36 @@
     </div>
     <button class="btn btn-primary" style="width:100%;justify-content:center;padding:0.85rem;margin-top:0.5rem" onclick="saveSeller()">
       <i class="fas fa-save"></i> Save Seller
+    </button>
+  </div>
+</div>
+
+<!-- Courier Modal -->
+<div class="modal-overlay" id="courier-modal">
+  <div class="modal" style="max-width:420px">
+    <button class="modal-close" onclick="closeCourierModal()"><i class="fas fa-times"></i></button>
+    <h3><i class="fas fa-truck" style="color:#f85606"></i> Assign Courier</h3>
+    <input type="hidden" id="courier-order-id"/>
+    <div class="form-group" style="margin-top:1rem">
+      <label>Courier Company *</label>
+      <select id="courier-name" style="width:100%;border:1px solid #ddd;border-radius:8px;padding:0.7rem 1rem;font-family:'Poppins',sans-serif;font-size:16px;outline:none;-webkit-appearance:none">
+        <option value="">Select Courier</option>
+        <option value="Leopards Courier">Leopards Courier</option>
+        <option value="TCS Courier">TCS Courier</option>
+        <option value="Trax">Trax</option>
+        <option value="BlueEx">BlueEx</option>
+        <option value="M&P Courier">M&amp;P Courier</option>
+        <option value="Pakistan Post">Pakistan Post</option>
+        <option value="Swyft Logistics">Swyft Logistics</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Courier Tracking ID *</label>
+      <input type="text" id="courier-tracking" placeholder="e.g. LP123456789PK" style="width:100%;border:1px solid #ddd;border-radius:8px;padding:0.7rem 1rem;font-family:'Poppins',sans-serif;font-size:16px;outline:none"/>
+    </div>
+    <p style="font-size:0.8rem;color:#888;margin-bottom:1rem"><i class="fas fa-info-circle" style="color:#f85606"></i> Order status will auto-change to "Shipped" when courier is assigned.</p>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;padding:0.85rem" onclick="saveCourier()">
+      <i class="fas fa-truck"></i> Assign &amp; Mark Shipped
     </button>
   </div>
 </div>

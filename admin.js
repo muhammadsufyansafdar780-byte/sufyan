@@ -398,6 +398,10 @@ function renderOrdersTable(orders) {
           <option value="delivered"   ${o.status==='delivered'?'selected':''}>Delivered</option>
           <option value="cancelled"   ${o.status==='cancelled'?'selected':''}>Cancelled</option>
         </select>
+        <button class="btn btn-outline btn-sm" style="margin-top:4px" onclick="openCourierModal('${o._id}','${o.courier?.name||''}','${o.courier?.trackingId||''}')">
+          <i class="fas fa-truck"></i> ${o.courier?.trackingId ? 'Edit Courier' : 'Assign Courier'}
+        </button>
+        ${o.courier?.trackingId ? `<br><small style="color:#27ae60;font-size:0.75rem"><i class="fas fa-check-circle"></i> ${o.courier.name} — ${o.courier.trackingId}</small>` : ''}
       </td>
     </tr>
   `).join('') || '<tr><td colspan="7" style="text-align:center;color:#aaa">No orders</td></tr>';
@@ -818,6 +822,35 @@ async function deleteSeller(id) {
     await fetch(`${API}/sellers/${id}`, { method: 'DELETE', headers: authHeaders() });
     loadSellers();
   } catch (e) { alert('Failed to delete'); }
+}
+
+// ---- Courier Modal ----
+function openCourierModal(orderId, currentName, currentTracking) {
+  document.getElementById('courier-order-id').value    = orderId;
+  document.getElementById('courier-name').value        = currentName || '';
+  document.getElementById('courier-tracking').value    = currentTracking || '';
+  document.getElementById('courier-modal').classList.add('open');
+}
+
+function closeCourierModal() {
+  document.getElementById('courier-modal').classList.remove('open');
+}
+
+async function saveCourier() {
+  const id         = document.getElementById('courier-order-id').value;
+  const courierName       = document.getElementById('courier-name').value;
+  const courierTrackingId = document.getElementById('courier-tracking').value.trim();
+  if (!courierName || !courierTrackingId) { alert('Please select courier and enter tracking ID'); return; }
+  try {
+    const res = await fetch(`${API}/orders/${id}/courier`, {
+      method: 'PUT',
+      headers: authHeaders(),
+      body: JSON.stringify({ courierName, courierTrackingId })
+    });
+    if (!res.ok) throw new Error();
+    closeCourierModal();
+    loadOrders();
+  } catch(e) { alert('Failed to assign courier'); }
 }
 
 // ---- Init ----
