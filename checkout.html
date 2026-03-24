@@ -59,10 +59,49 @@
           <label>Email Address</label>
           <input type="email" id="c-email" placeholder="example@gmail.com"/>
         </div>
+        <!-- International Toggle -->
+        <div class="intl-toggle-wrap">
+          <label class="intl-toggle-label">
+            <input type="checkbox" id="intl-toggle" onchange="toggleInternational()"/>
+            <span class="intl-toggle-slider"></span>
+            <span class="intl-toggle-text"><i class="fas fa-globe"></i> Ship outside Pakistan?</span>
+          </label>
+        </div>
+
         <div class="form-group">
           <label>Street Address *</label>
           <input type="text" id="c-street" placeholder="House #, Street #, Area" required/>
         </div>
+
+        <!-- International Fields (hidden by default) -->
+        <div id="intl-fields" style="display:none">
+          <div class="form-row">
+            <div class="form-group">
+              <label>City *</label>
+              <input type="text" id="c-city-intl" placeholder="e.g. Dubai, London, Toronto"/>
+            </div>
+            <div class="form-group">
+              <label>Country *</label>
+              <input type="text" id="c-country" placeholder="e.g. UAE, UK, Canada"/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>State / Region</label>
+              <input type="text" id="c-state" placeholder="State or Region"/>
+            </div>
+            <div class="form-group">
+              <label>Postal / ZIP Code</label>
+              <input type="text" id="c-zip" placeholder="e.g. 12345"/>
+            </div>
+          </div>
+          <div class="intl-notice">
+            <i class="fas fa-info-circle"></i> International orders: COD not available. Payment via Easypaisa, JazzCash or Bank Transfer only. Shipping charges will be confirmed via WhatsApp.
+          </div>
+        </div>
+
+        <!-- Pakistan Fields (shown by default) -->
+        <div id="pak-fields">
         <div class="form-row">
           <div class="form-group">
             <label>City *</label>
@@ -252,6 +291,7 @@
             </select>
           </div>
         </div>
+        </div> <!-- end pak-fields -->
         <div class="form-group">
           <label>Delivery Notes (Optional)</label>
           <textarea id="c-notes" rows="2" placeholder="Any special instructions..."></textarea>

@@ -5,6 +5,22 @@ let currentStep = 1;
 
 const API = 'http://localhost:5000/api';
 
+// ---- International Toggle ----
+function toggleInternational() {
+  const isIntl = document.getElementById('intl-toggle').checked;
+  document.getElementById('intl-fields').style.display = isIntl ? 'block' : 'none';
+  document.getElementById('pak-fields').style.display  = isIntl ? 'none'  : 'block';
+
+  // COD not available for international
+  const codOption = document.querySelector('.payment-option[onclick*="cod"]');
+  if (codOption) {
+    codOption.style.display = isIntl ? 'none' : '';
+    if (isIntl && selectedPayment === 'cod') {
+      selectPayment('easypaisa');
+    }
+  }
+}
+
 // ---- Coupon ----
 let appliedCoupon = null;
 
@@ -93,14 +109,30 @@ function validateStep1() {
   const name   = document.getElementById('c-name').value.trim();
   const phone  = document.getElementById('c-phone').value.trim();
   const street = document.getElementById('c-street').value.trim();
-  const city   = document.getElementById('c-city').value;
-  if (!name || !phone || !street || !city) {
+  const isIntl = document.getElementById('intl-toggle').checked;
+
+  if (!name || !phone || !street) {
     alert('Please fill all required fields.');
     return false;
   }
-  if (!/^03\d{9}$/.test(phone.replace(/-/g, ''))) {
-    alert('Please enter a valid Pakistani phone number (03XXXXXXXXX).');
-    return false;
+
+  if (isIntl) {
+    const cityIntl = document.getElementById('c-city-intl').value.trim();
+    const country  = document.getElementById('c-country').value.trim();
+    if (!cityIntl || !country) {
+      alert('Please enter your city and country.');
+      return false;
+    }
+  } else {
+    const city = document.getElementById('c-city').value;
+    if (!city) {
+      alert('Please select your city.');
+      return false;
+    }
+    if (!/^03\d{9}$/.test(phone.replace(/-/g, ''))) {
+      alert('Please enter a valid Pakistani phone number (03XXXXXXXXX).');
+      return false;
+    }
   }
   return true;
 }
@@ -162,12 +194,18 @@ function validateStep2() {
 function buildReview() {
   const subtotal = cart.reduce((s, c) => s + c.price * c.qty, 0);
   const delivery = subtotal >= 2000 ? 0 : 200;
+  const isIntl = document.getElementById('intl-toggle').checked;
+
+  const cityLine = isIntl
+    ? `${document.getElementById('c-street').value}, ${document.getElementById('c-city-intl').value}, ${document.getElementById('c-state').value || ''} ${document.getElementById('c-zip').value || ''}, ${document.getElementById('c-country').value}`
+    : `${document.getElementById('c-street').value}, ${document.getElementById('c-city').value}`;
 
   document.getElementById('review-address').innerHTML = `
     <h4><i class="fas fa-map-marker-alt"></i> Delivery Address</h4>
     <p><strong>${document.getElementById('c-name').value}</strong></p>
     <p>${document.getElementById('c-phone').value}</p>
-    <p>${document.getElementById('c-street').value}, ${document.getElementById('c-city').value}</p>
+    <p>${cityLine}</p>
+    ${isIntl ? '<p style="color:#FF4500;font-size:0.82rem"><i class="fas fa-globe"></i> International Order</p>' : ''}
     ${document.getElementById('c-notes').value ? `<p>Note: ${document.getElementById('c-notes').value}</p>` : ''}
   `;
 
@@ -385,15 +423,20 @@ async function placeOrder() {
   const transactionId = (selectedPayment === 'easypaisa' || selectedPayment === 'jazzcash')
     ? document.getElementById('mobile-num').value.trim() : '';
 
+  const isIntl = document.getElementById('intl-toggle').checked;
+
   const orderData = {
     address: {
       name:     document.getElementById('c-name').value.trim(),
       phone:    document.getElementById('c-phone').value.trim(),
       email:    document.getElementById('c-email').value.trim(),
       street:   document.getElementById('c-street').value.trim(),
-      city:     document.getElementById('c-city').value,
-      province: document.getElementById('c-province').value,
-      notes:    document.getElementById('c-notes').value.trim()
+      city:     isIntl ? document.getElementById('c-city-intl').value.trim() : document.getElementById('c-city').value,
+      province: isIntl ? document.getElementById('c-country').value.trim() : document.getElementById('c-province').value,
+      notes:    document.getElementById('c-notes').value.trim(),
+      isInternational: isIntl,
+      country:  isIntl ? document.getElementById('c-country').value.trim() : 'Pakistan',
+      zip:      isIntl ? document.getElementById('c-zip').value.trim() : ''
     },
     payment:       { method: selectedPayment },
     items:         cart,
